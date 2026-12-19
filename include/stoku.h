@@ -19,7 +19,7 @@ struct Produkt {
 //   std::out_of_range     - ID që nuk ekziston, ose largim mbi stokun e disponueshëm
 //   std::runtime_error    - gabim gjatë leximit/ruajtjes së skedarit
 //
-// Nëse ndryshimi dështon, gjendja e inventarit mbetet e pandryshuar.
+// Kontrollet bëhen para çdo ndryshimi, ndaj një kërkesë e pavlefshme nuk e ndryshon stokun.
 class Inventar {
 public:
     // Nëse `rruga` nuk është bosh, inventari ngarkohet nga ai skedar (nëse ekziston)
@@ -40,14 +40,13 @@ public:
     // Produktet me sasi <= minimumi, të renditura sipas ID-së.
     std::vector<Produkt> produktetNeMinimum() const;
 
-    // Ruan/ngarkon manualisht (përdoret nga konstruktori dhe pas çdo ndryshimi).
+    // Ruan/ngarkon skedarin (thirren automatikisht; nuk bëjnë asgjë pa rrugë skedari).
     void ruaj() const;
     void ngarko();
 
 private:
     Produkt& gjej(const std::string& id);
     const Produkt& gjej(const std::string& id) const;
-    void ruajNeseKerkohet() const;
 
     std::map<std::string, Produkt> produktet_;
     std::string rruga_;
